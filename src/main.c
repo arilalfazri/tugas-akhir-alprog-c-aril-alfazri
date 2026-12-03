@@ -20,19 +20,13 @@ float hitungKalori(float bmr, float indeksAktivitas){
 void program(float bmi, float kalori){
         if(bmi < 18.5){
         kalori += kalori * 10/100;
-        printf("Kekurangan berat badan (disarankan bulking)\n");
-        printf("Kurangi aktivitas fisik dan perbanyak porsi makan\n");
-        printf("Ini porsi makro nutrien harian, telah disesuaikan dengan program bulking\n");
+        printf("Porsi makro nutrien harian telah disesuaikan\n");
     } else if(bmi >= 25.0){
         kalori -= kalori * 10/100;
-        printf("Kelebihan berat badan (disarankan diet)\n");
-        printf("Kurangi porsi makan dan tingkatkan aktivitas fisik\n");
-        printf("Ini porsi makro nutrien harian, telah disesuaikan dengan program diet\n");
+        printf("Porsi makro nutrien harian telah disesuaikan\n");
     } else {
         kalori = kalori;
-        printf("Berat badan ideal\n");
-        printf("Pertahankan porsi makan dan aktivitas fisik\n");
-        printf("Ini porsi makro nutrien harian, telah disesuaikan dengan program pemeliharaan berat badan\n");
+        printf("Porsi makro nutrien harian\n");
     }
 }
 
@@ -63,10 +57,10 @@ float jenisIndeksAktivitas(int aktivitas){
 
 char jenisKelamin(char kelamin){
      do {
-        printf("Masukkan jenis kelamin Laki-laki(L) atau Perempuan(P): ");
+        printf("Masukkan jenis kelamin (L) atau (P): ");
         scanf(" %c", &kelamin);
         if (kelamin != 'L' && kelamin != 'P') {
-            printf("Kelamin tidak valid!\n");
+            printf("Tidak valid!\n");
         }
     } while (kelamin != 'L' && kelamin != 'P');
     return kelamin;
@@ -90,11 +84,11 @@ void makroNutrien(float kalori, float bmi){
     float karbo = (kalori * 60 / 100) / 4;
     float protein = (kalori * 15 / 100) / 4;
     float lemak = (kalori * 25 / 100) / 9;
-    printf("Karbohidrat harian: %.2f gram\n", karbo);
-    printf("Protein harian: %.2f gram\n", protein);
-    printf("Lemak harian: %.2f gram\n", lemak);
+    printf("Karbohidrat: %.2f gr\n", karbo);
+    printf("Protein: %.2f gr\n", protein);
+    printf("Lemak: %.2f gr\n", lemak);
     if(bmi < 18.5 || bmi >= 25.0){
-        printf("Periksa kembali porsi makro nutrien harian setelah 2 minggu, apakah ada perubahan\n");
+        printf("Periksa kembali program setelah 2 minggu\n");
     }
 }
 
@@ -119,7 +113,7 @@ int Batas(int n){
       do {
         scanf("%d", &n);
         if (n <= 0){
-            printf("Tidak valid, Masukkan kembali nilai(lebih dari 0): ");
+            printf("Eror nilai harus > 0: ");
         }
     } while (n <= 0);
     return n;
@@ -129,7 +123,7 @@ float Batasan(float m){
       do {
         scanf("%f", &m);
         if (m <= 0){
-            printf("Tidak valid, Masukkan kembali nilai(lebih dari 0): ");
+            printf("Eror nilai harus > 0: ");
         }
     } while (m <= 0);
     return m;
@@ -158,7 +152,6 @@ int main() {
     struct Data individu[n];
     float DataKalori[n];
     float DataBmi[n];
-    printf("\n");
     for(int i = 0; i < n; i++){
         printf("Individu ke-%d\n", i + 1);
         printf("Masukkan berat badan (kg): ");
@@ -169,15 +162,17 @@ int main() {
         individu[i].umur = Batas(umur);
         kelamin = jenisKelamin(kelamin);
         individu[i].kelamin = kelamin;
-        kegiatan();
+        if(i == 0){
+            kegiatan();
+        }
         indeksAktivitas = jenisIndeksAktivitas(aktivitas);
         individu[i].aktivitas = indeksAktivitas;
         printf("Hasil:\n");
         bmi = hitungBmi(individu[i].berat, individu[i].tinggi); 
-        printf("BMI individu ke-%d: %.2f\n", i + 1, bmi);
+        printf("BMI: %.2f\n", bmi);
         kategoriBmi(bmi);
         kalori = hitungKaloriKelamin(individu[i].kelamin, individu[i].berat, individu[i].tinggi, individu[i].aktivitas, individu[i].umur);
-        printf("Kalori harian individu ke-%d: %.2f\n", i + 1, kalori);
+        printf("Kalori harian: %.2f\n", kalori);
         program(bmi, kalori);
         makroNutrien(kalori, bmi);
         printf("\n");
@@ -195,9 +190,9 @@ int main() {
             }
         }
     }
-    printf("Data kalori telah diurutkan dari yang terkecil ke yang terbesar: ");
+    printf("Data kalori: ");
     for(int i = 0; i < n; i++){
-        printf("[%.2f] ", DataKalori[i]);
+        printf("%.2f ", DataKalori[i]);
     }
     printf("\n");
     for(int i = 0; i < n - 1; i++){
@@ -209,9 +204,9 @@ int main() {
             }
         }
     }
-    printf("Data BMI telah diurutkan dari yang terkecil ke yang terbesar: ");
+    printf("Data BMI: ");
     for(int i = 0; i < n; i++){
-        printf("[%.2f] ", DataBmi[i]);
+        printf("%.2f ", DataBmi[i]);
     }
     printf("\n");
     printf("Kalori terkecil dan terbesar: %.2f dan %.2f\n", DataKalori[0], DataKalori[n - 1]);
@@ -221,13 +216,12 @@ int main() {
     printf("Rata-rata kalori: %.2f\n", ratarataKalori);
     printf("Rata-rata BMI: %.2f\n", ratarataBmi);
     if(ratarataBmi < 18.5){
-        printf("Rata-rata individu kekurangan berat badan\n");
+        printf("Rata-rata individu kurus\n");
     } else if(ratarataBmi >= 25.0){
-        printf("Rata-rata individu kelebihan berat badan\n");
+        printf("Rata-rata individu gemuk\n");
     } else {
-        printf("Rata-rata individu memiliki berat badan ideal\n");
+        printf("Rata-rata individu ideal\n");
     }
-    printf("Terima kasih telah menggunakan program ini!\n");
 
     return 0;
 }
