@@ -137,7 +137,7 @@ void kategoriBmi(float bmi){
     } else if(bmi >= 25.0 && bmi < 30.0){
         printf("Kategori: gemuk\n");
     } else {
-        printf("Kategori: obesititas\n");
+        printf("Kategori: obesitas\n");
     }
 }
 
